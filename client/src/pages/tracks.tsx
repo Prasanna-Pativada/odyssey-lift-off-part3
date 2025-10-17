@@ -5,6 +5,31 @@ import { gql } from "../__generated__";
 import { useQuery } from "@apollo/client";
 import TrackCard from "../containers/track-card";
 
+export const GET_TRACK = gql(`
+  query GetTrack($trackId: ID!) {
+  track(id: $trackId) {
+    id
+    title
+    author {
+      id
+      name
+      photo
+    }
+    thumbnail
+    length
+    modulesCount
+    numberOfViews
+    modules {
+      id
+      title
+      length
+    }
+    description
+  }
+}
+`);
+
+
 /** TRACKS query to retrieve all tracks */
 export const TRACKS = gql(`
   query GetTracks {
@@ -40,5 +65,7 @@ const Tracks = () => {
     </Layout>
   );
 };
+
+
 
 export default Tracks;
